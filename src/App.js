@@ -1,24 +1,31 @@
-import logo from './logo.svg';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
+import { WatchlistProvider } from './context/WatchlistContext';
+import Navbar from './components/Navbar';
+import Dashboard from './pages/Dashboard';
+import CoinDetails from './pages/CoinDetails';
+import Watchlist from './pages/Watchlist';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+      <WatchlistProvider>
+        <Router>
+          <div className="min-h-screen bg-gray-50 dark:bg-crypto-dark transition-colors duration-300">
+            <Navbar />
+            <main className="container mx-auto px-4 py-8">
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/coin/:id" element={<CoinDetails />} />
+                <Route path="/watchlist" element={<Watchlist />} />
+              </Routes>
+            </main>
+          </div>
+        </Router>
+      </WatchlistProvider>
+    </ThemeProvider>
   );
 }
 
